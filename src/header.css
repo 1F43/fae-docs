@@ -1,0 +1,31 @@
+/** Styles the documentation reader header. */
+
+:root {
+  --docs-gutter: clamp(1rem, 2vw, 1.75rem);
+  --docs-header-height: 3.5rem;
+}
+.docs-header {
+  background: var(--docs-panel, var(--surface-primary));
+  box-shadow: var(--docs-shadow, var(--shadow-sm));
+}
+.docs-header-inner {
+  min-height: var(--docs-header-height);
+  padding-inline: var(--docs-gutter);
+  align-items: center;
+  gap: var(--panel-padding);
+}
+.docs-header :is(.ui-theme-switch, .search-trigger--compact) {
+  --surface-icon-button-size: var(--header-control-height, var(--control-height));
+  --icon-size: var(--icon-size-large);
+}
+.skip {
+  position: fixed;
+  inset: 0 auto auto var(--space-8);
+  transform: translateY(-150%);
+  background: var(--docs-panel, var(--surface-primary));
+  padding: var(--panel-padding);
+  z-index: var(--docs-skip-link-z-index);
+}
+.skip:focus {
+  transform: none;
+}

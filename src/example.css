@@ -1,0 +1,76 @@
+/** Styles examples and their source controls in the reader. */
+
+.live-example { margin-block: var(--docs-pad); min-inline-size: 0; container-type: inline-size; }
+.docs-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--panel-padding);
+  padding: var(--panel-padding);
+  background: var(--docs-preview-background, var(--surface-secondary));
+}
+.docs-preview:has(> .docs-props:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) var(--docs-props-width);
+}
+.docs-stage { position: relative; min-inline-size: 0; }
+.docs-preview-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--card-gap);
+  --link-color: var(--text-primary);
+  --link-hover-color: var(--text-primary);
+}
+.docs-stage > .docs-preview-toolbar { flex-wrap: wrap; margin-block-start: var(--panel-padding); }
+.docs-props {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+  contain: size;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius);
+  background: var(--surface-primary);
+  overflow: clip;
+}
+.docs-props-heading, .docs-prop-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--card-gap);
+}
+.docs-props-heading { padding: var(--panel-padding); border-block-end: var(--border-width) solid var(--border-color); }
+.docs-props-scroll { position: relative; min-block-size: 0; }
+.docs-props-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: var(--panel-padding);
+  overscroll-behavior-block: contain;
+}
+.docs-props-section:not(:first-child) { border-block-start: var(--border-width) solid var(--border-color); padding-block-start: var(--panel-padding); }
+.docs-prop-fields { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--panel-padding); }
+.docs-prop:not(.docs-prop-inline) { display: grid; gap: var(--card-gap); }
+.docs-prop > label { color: var(--text-secondary); overflow-wrap: anywhere; }
+.docs-prop > div { min-inline-size: 0; }
+.docs-prop .number-input-control { inline-size: 100%; }
+@container (max-width: 42rem) {
+  .docs-preview:has(> .docs-props:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  .docs-props { contain: none; }
+  .docs-props-viewport { position: static; max-block-size: var(--docs-props-max-height); }
+}
+
+.ui-code-block__preview:has(> .docs-preview) { padding: 0; }
+.docs-stage:has(> .docs-component) { display: grid; }
+.docs-preview:has(> .docs-props:not([hidden])) > .docs-stage,
+.docs-stage:has(> .docs-component) { min-block-size: calc(7 * var(--control-height)); }
+.docs-stage:has(> :only-child:not(.docs-component)) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+.docs-component { display: grid; min-inline-size: 0; }
+.docs-component[aria-hidden="true"] { position: absolute; inset: 0 0 auto; visibility: hidden; }
+.docs-example-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--docs-info-width)), 1fr)); column-gap: var(--docs-pad); }
+.docs-example-info p, .docs-example-info code { color: var(--text-secondary); overflow-wrap: anywhere; }
+.docs-example-info, .docs-example-api, .live-example[data-example] {
+  scroll-margin-block-start: calc(var(--docs-sticky-top) + var(--panel-padding));
+}
+.docs-example-info > div { min-inline-size: 0; }
+.docs-example-info code { font-family: var(--font-family-mono); }
+

@@ -1,0 +1,120 @@
+/** Defines documentation reader theme styles. */
+
+:root {
+  color-scheme: dark;
+  --docs-props-width: clamp(10rem, 25%, 14rem);
+  --docs-props-max-height: min(45dvh, 24rem);
+  --docs-info-width: 16rem;
+  --docs-logo-size: 1.35rem;
+  --docs-menu-offset: 3rem;
+  --docs-skip-link-z-index: 30;
+  --docs-mast-z-index: 6;
+  --docs-appearance-z-index: calc(var(--docs-mast-z-index) + 1);
+  --docs-workbench-z-index: 12;
+  --docs-key-height: 1.375rem;
+  --docs-lead-width: 68ch;
+  --docs-body-size: calc(var(--font-size) + 0.125rem);
+  --docs-lead-size: calc(var(--docs-body-size) * 1.125);
+  --docs-title-size: calc(var(--docs-body-size) * 2);
+  --docs-section-size: calc(var(--docs-body-size) * 1.5);
+  --docs-subsection-size: calc(var(--docs-body-size) * 1.25);
+  --docs-section-gap: 2rem;
+  --docs-heading-height: 1.32;
+  --docs-body-leading: 1.65;
+  --docs-list-indent: 1.5em;
+  --docs-list-padding: 0.25em;
+  --docs-list-gap: 0.3em;
+  --docs-search-top: 12dvh;
+  --docs-search-width: 42rem;
+  --docs-search-icon-size: 1.35em;
+  --docs-workbench-width: 20rem;
+  --docs-menu-max-height: 65dvh;
+  --docs-mobile-tools-top: 4rem;
+  --docs-tool-width: clamp(12rem, 32vw, 27rem);
+  --docs-accent-forest: #226b57;
+  --docs-accent-indigo: #5652a8;
+  --docs-accent-clay: #a24a32;
+  --docs-accent-blue: #286fa2;
+  --docs-accent-berry: #993d70;
+  --docs-code-max-height: 24rem;
+  --surface-primary: var(--clr-surface-a10);
+  --surface-secondary: var(--clr-surface-a20);
+  --surface-elevated: var(--clr-surface-a30);
+  --accent-color: var(--clr-purple-a30);
+  --docs-preview-start: #4d6caf;
+  --docs-preview-end: #8058a6;
+  --docs-preview-background: linear-gradient(150deg,
+    color-mix(in srgb, var(--surface-secondary) 58%, var(--docs-preview-start)),
+    color-mix(in srgb, var(--surface-secondary) 58%, var(--docs-preview-end)));
+  --selection-background: var(--selection-highlight-bg);
+  --scrollbar-thumb: var(--overlay-scroll-thumb);
+  --shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 9%), rgb(0 0 0 / 40%));
+  --shadow-xl: 0 2px 5px light-dark(rgb(0 0 0 / 9%), rgb(0 0 0 / 40%)),
+    0 16px 44px -9px light-dark(rgb(0 0 0 / 25%), rgb(0 0 0 / 65%));
+  --dialog-overlay-bg: rgb(0 0 0 / 36%);
+  --clr-surface-a0: #222223;
+  --clr-surface-a10: #29292b;
+  --clr-surface-a20: #303032;
+  --clr-surface-a30: #39393c;
+  --clr-surface-a40: #454547;
+  --clr-surface-a50: #515153;
+  --clr-purple-a30: #856bd8;
+  --clr-purple-a20: color-mix(in srgb, var(--accent-color) 24%, transparent);
+  --clr-primary-a20: var(--clr-purple-a30);
+  --text-primary: #ecebed;
+  --text-secondary: #b0adb5;
+  --text-disabled: #89858c;
+  --text-on-accent: #161421;
+  --border-color: #1a191c;
+  --danger-color: var(--clr-danger-a20);
+  --clr-info-a20: #96bbdf;
+  --clr-success-a20: #47d5a6;
+  --clr-warning-a20: #ddbc85;
+  --clr-danger-a20: #d94a4a;
+  --selection-highlight-bg: var(--clr-purple-a20);
+  --toggle-button-active-background: var(--selection-highlight-bg);
+  --hover-background: var(--interaction-hover-bg);
+  --checkbox-mark-color: var(--clr-surface-a0);
+  --overlay-scroll-thumb: #99949e;
+  --heading-size: 30px;
+  --font-size-mono: var(--font-size);
+  --font-size-1: var(--font-size);
+  --font-size-small: var(--font-size);
+  --dialog-title-size: var(--font-size);
+  --dialog-message-size: var(--font-size);
+  --control-height: 34px;
+  --editor-height: var(--control-height);
+  --toolbar-item-height: var(--control-height);
+  --header-control-height: var(--control-height);
+  --regular-button-height: var(--control-height);
+  --toolbar-control-height: var(--control-height);
+  --icon-size: 16px;
+  --card-gap: var(--space-3);
+  --panel-padding: var(--space-5);
+  --corner-radius: 7px;
+  --button-radius: 5px;
+  --card-radius: var(--corner-radius);
+  --rail-compact-width: 52px;
+}
+
+:root.light-theme {
+  color-scheme: light;
+  --clr-surface-a0: #fff;
+  --clr-surface-a10: #fafafa;
+  --clr-surface-a20: #f1f1f3;
+  --clr-surface-a30: #e9e8ed;
+  --clr-surface-a40: #dedde3;
+  --clr-surface-a50: #d2d1d8;
+  --text-primary: #202124;
+  --text-secondary: #595a60;
+  --text-disabled: #777880;
+  --border-color: #dedee0;
+  --clr-info-a20: #3767a1;
+  --clr-warning-a20: #7e601f;
+  --checkbox-mark-color: var(--text-on-accent);
+  --overlay-scroll-thumb: var(--text-disabled);
+}
+
+@supports (color: contrast-color(black)) {
+  :root { --text-on-accent: contrast-color(var(--accent-color)); }
+}

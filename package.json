@@ -1,0 +1,137 @@
+{
+  "name": "@fae-suite/docs",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-docs.git"
+  },
+  "homepage": "https://github.com/1F43/fae-docs#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-docs/issues"
+  },
+  "description": "Build searchable static documentation from Markdown with live examples and a customizable reader.",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "markdown",
+    "static-site-generator",
+    "live-examples",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "types": "./lib/types/config.d.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    "./catalog": {
+      "types": "./lib/types/catalog.d.ts",
+      "import": "./lib/catalog.mjs"
+    },
+    "./example": {
+      "types": "./lib/types/example.d.ts",
+      "import": "./lib/example.mjs"
+    },
+    "./reader.css": "./src/reader.css",
+    "./theme": {
+      "types": "./lib/types/theme.d.ts",
+      "import": "./lib/theme.mjs"
+    },
+    "./theme.css": "./src/theme.css",
+    "./menu": {
+      "types": "./lib/types/menu.d.ts",
+      "import": "./lib/menu.mjs"
+    },
+    ".": {
+      "types": "./lib/types/config.d.ts",
+      "import": "./lib/config.mjs"
+    },
+    "./styles.css": "./src/reader.css",
+    "./server": {
+      "types": "./lib/types/server.d.ts",
+      "import": "./lib/server.mjs"
+    },
+    "./example.css": "./src/example.css",
+    "./reader": {
+      "types": "./lib/types/reader.d.ts",
+      "import": "./lib/reader.mjs"
+    },
+    "./header.css": "./src/header.css",
+    "./component-example": {
+      "types": "./lib/types/component-example.d.ts",
+      "browser": "./lib/browser/component-example.mjs",
+      "import": "./lib/component-example.mjs"
+    },
+    "./component-example.css": "./src/example.css",
+    "./code-block": {
+      "types": "./lib/types/code-block.d.ts",
+      "browser": "./lib/browser/code-block.mjs",
+      "import": "./lib/code-block.mjs"
+    },
+    "./code-block.css": "./src/example.css",
+    "./preview": {
+      "types": "./lib/types/preview.d.ts",
+      "browser": "./lib/browser/preview.mjs",
+      "import": "./lib/preview.mjs"
+    },
+    "./preview.css": "./src/example.css",
+    "./live-code-block": {
+      "types": "./lib/types/live-code-block.d.ts",
+      "browser": "./lib/browser/live-code-block.mjs",
+      "import": "./lib/live-code-block.mjs"
+    },
+    "./live-code-block.css": "./src/example.css",
+    "./props-panel": {
+      "types": "./lib/types/props-panel.d.ts",
+      "browser": "./lib/browser/props-panel.mjs",
+      "import": "./lib/props-panel.mjs"
+    },
+    "./props-panel.css": "./src/example.css",
+    "./menu.css": "./src/header.css",
+    "./catalog.css": "./src/reader.css"
+  },
+  "bin": {
+    "docs": "./bin/docs.mjs"
+  },
+  "files": [
+    "bin",
+    "scripts/package.mjs",
+    "src",
+    "lib"
+  ],
+  "scripts": {
+    "prepare": "node scripts/package.mjs && npm run build:types",
+    "prepack": "node scripts/check-source.mjs && node scripts/package.mjs && npm run build:types && node scripts/check-source.mjs --output",
+    "prebuild": "node scripts/check-source.mjs",
+    "precheck": "node scripts/check-source.mjs && node scripts/package.mjs",
+    "pretest": "node scripts/package.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/package.mjs && npm run build:types",
+    "check": "npm run typecheck",
+    "check:source": "node scripts/check-source.mjs",
+    "postbuild": "node scripts/check-source.mjs --output",
+    "check:package": "node scripts/check-package.mjs",
+    "build:types": "tsc --noEmit false --declaration --emitDeclarationOnly --outDir lib/types --rootDir src"
+  },
+  "dependencies": {
+    "@fae-suite/core": "^0.1.0",
+    "@fae-suite/ui": "^0.1.0",
+    "esbuild": "^0.25.0",
+    "markdown-it": "^14.1.0",
+    "minisearch": "^7.2.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./lib/browser/*.mjs"
+  ]
+}
