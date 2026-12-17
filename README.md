@@ -29,7 +29,7 @@ Welcome to the guide.
 
 Build output goes to `dist/docs/`.
 
-[Authoring guide](https://github.com/1F43/fae-suite-showcase/blob/main/docs/docs/authoring.md) · [Live examples](https://github.com/1F43/fae-suite-showcase/blob/main/docs/docs/examples.md) · [Pocket Timer sample](https://github.com/1F43/fae-suite-showcase/tree/main/docs/pocket-timer)
+[Authoring guide](https://1f43.github.io/fae-suite-showcase/docs/authoring/) · [Live examples](https://1f43.github.io/fae-suite-showcase/docs/examples/) · [Pocket Timer sample](https://1f43.github.io/fae-suite-showcase/docs/previews/#share-settings-across-frameworks)
 
 ## Embed a code block
 
