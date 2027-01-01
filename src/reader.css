@@ -605,6 +605,16 @@ article pre:where(:not(.live-example *)):not(.ui-code-block__viewport) {
   background: var(--docs-quiet, var(--surface-secondary));
   font-family: var(--font-family-mono);
 }
+/* Match the code block while the reader loads it. */
+article pre:where(:not(.live-example *)):not(.ui-code-block__viewport):has(> code) {
+  font: var(--font-size)/var(--line-height-body) var(--font-family-mono);
+  tab-size: 2;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+article pre:where(:not(.live-example *)):not(.ui-code-block__viewport) > code {
+  font: inherit;
+}
 .pagination {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

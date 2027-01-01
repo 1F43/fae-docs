@@ -1,6 +1,6 @@
 {
   "name": "@fae-suite/docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/1F43/fae-docs.git"
@@ -104,13 +104,13 @@
   ],
   "scripts": {
     "prepare": "node scripts/package.mjs && npm run build:types",
-    "prepack": "node scripts/check-source.mjs && node scripts/package.mjs && npm run build:types && node scripts/check-source.mjs --output",
+    "prepack": "node scripts/sync-packages.mjs && node scripts/check-source.mjs && node scripts/package.mjs && npm run build:types && node scripts/check-source.mjs --output",
     "prebuild": "node scripts/check-source.mjs",
     "precheck": "node scripts/check-source.mjs && node scripts/package.mjs",
     "pretest": "node scripts/package.mjs",
     "test": "node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/package.mjs && npm run build:types",
+    "build": "node scripts/sync-packages.mjs && node scripts/package.mjs && npm run build:types",
     "check": "npm run typecheck",
     "check:source": "node scripts/check-source.mjs",
     "postbuild": "node scripts/check-source.mjs --output",
@@ -133,5 +133,8 @@
   "sideEffects": [
     "**/*.css",
     "./lib/browser/*.mjs"
-  ]
+  ],
+  "overrides": {
+    "@fae-suite/core": "$@fae-suite/core"
+  }
 }
